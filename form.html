@@ -1,0 +1,50 @@
+
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Country Population</title>
+</head>
+<body>
+
+    <h2>Country Population Finder</h2>
+    <label for="">Enter Your country:</label>
+    <input type="text" id="countryInput" placeholder="Enter country name ">
+    <label for="">What you need:</label>
+    <input type="text" id="popId">
+    <button id="subId">Print</button>
+
+    <h1 id="result"></h1>
+
+    <script>
+        document.getElementById("subId").addEventListener("click", () => {
+            let userInput = document.getElementById("countryInput").value.trim().toLowerCase();
+            let pop = document.getElementById("popId").value.trim().toLowerCase();
+            let resultDisplay = document.getElementById("result");
+
+            fetch("https://restcountries.com/v3.1/all?fields=name,capital,population,flags")
+            .then(response => response.json())
+            .then(data => {
+                let countryName = data.find(country => 
+                    country.name.common.toLowerCase() === userInput);
+                 
+                if(pop==="population"){
+                    resultDisplay.innerText="popolation:"+countryName.population.toLocaleString();
+                }else if(pop==="capital"){
+                    resultDisplay.innerText="capital:"+countryName.capital.toLocaleString();
+                }else{
+                    resultDisplay.innerText="Invalid data";
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                resultDisplay.innerText = "Error fetching data.";
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+
